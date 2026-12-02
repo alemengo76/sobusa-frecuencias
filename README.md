@@ -1,3 +1,5 @@
+# **DASHBOARD:** https://sobusa-tablero-privado.onrender.com/operacion
+
 # SOBUSA · Pronóstico, frecuencias y alertas
 
 La edición de demostración contiene la API FastAPI, las migraciones, la lógica de calidad, optimización, alertas y el dashboard. Su perfil de instalación nueva utiliza una semilla **sintética de demostración**, con capacidades y factores ficticios. Los resultados obtenidos con esa semilla sirven para verificar funcionalidad y contratos. Las evaluaciones históricas de operación se conservan aparte.
