@@ -1,0 +1,13 @@
+{
+ "origen_datos": "derivados/c06_dia_demo_frecuencias.csv (12-feb-2025, H = 60; demanda = línea base día-hora 4 semanas)",
+ "codigo": "codigo_prototipo/dashboard (commit e59f727): graficos.demanda, graficos.frecuencia, estilo.*; reglas de tablero._vista_decision y _calculo_decision",
+ "resumen_kpis_ruta16": {
+  "no_viables": 5.0,
+  "aumentan": 12.0,
+  "reducen": 36.0,
+  "max_vehiculos": 120.0,
+  "tope": 99.0
+ },
+ "franja_viable": "2025-02-12T17:00:00-05:00",
+ "franja_no_viable": "2025-02-12T05:15:00-05:00"
+}

@@ -1,0 +1,53 @@
+format: jb-book
+root: inicio
+title: "Presentación"
+parts:
+  - caption: "I. Problema y datos"
+    chapters:
+      - file: 01_problema_contexto
+      - file: 02_datos_calidad
+      - file: 03_eda_demanda
+      - file: eda_rutas/3A_eda_ruta2
+        title: "3.A EDA de la ruta 2 · SILENCIO"
+      - file: eda_rutas/3B_eda_ruta16
+        title: "3.B EDA de la ruta 16 · CRA 54"
+      - file: eda_rutas/3C_eda_ruta21
+        title: "3.C EDA de la ruta 21 · CALLE 72"
+      - file: 04_ingenieria_caracteristicas
+      - file: 05_particiones_fugas
+  - caption: "II. Modelos y evaluación"
+    chapters:
+      - file: 06_lineas_base
+      - file: 07_benchmark
+      - file: 08_modelo_operativo
+      - file: 09_modelo_original
+      - file: modelo_original/9A_notebook_sobusa_v1
+        title: "9.A Notebook oficial del modelo original SOBUSA v1.0"
+      - file: 10_evaluacion_estadistica
+  - caption: "III. El prototipo operativo"
+    chapters:
+      - file: 11_ingesta_incremental
+      - file: 12_recomendacion_frecuencias
+      - file: 13_alertas_monitoreo
+      - file: 14_explicabilidad
+      - file: 15_api_tablero_despliegue
+      - file: 16_tablero
+  - caption: "IV. Cierre"
+    chapters:
+      - file: 17_conclusiones
+      - file: 18_reproducibilidad
+      - file: referencias
+  - caption: "Anexos"
+    chapters:
+      - file: anexos/A4_feature_engineering_original
+        title: "A4. Feature engineering FE 3.1"
+      - file: anexos/A4b_feature_engineering_fe20
+        title: "A4b. Feature engineering FE 2.0 (libro inicial)"
+      - file: anexos/A6_rrap_v4_c1_tecnico
+        title: "A6. Especificación técnica de RRAP v4 c1"
+      - file: anexos/A7_novedad_autoria
+        title: "A7. Novedad y autoría del modelo original"
+      - file: anexos/A8_matriz_requisitos_rrap
+        title: "A8. Matriz de requisitos del modelo original"
+      - file: anexos/B1_registro_dudas
+        title: "B. Registro de dudas abiertas"

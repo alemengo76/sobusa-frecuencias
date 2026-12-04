@@ -1,0 +1,8 @@
+flowchart LR
+  D["Viajes hasta D−3<br/>FE fe31 + adaptador RRAP"] --> R0["RRAP v4 c1<br/>semillas 0–4"]
+  D --> L0["LightGBM L3<br/>semillas 0–4"]
+  R0 --> RC["Curvas de 96 franjas"] --> RW["Suma por ventana<br/>(coherente)"] --> RM["Media de 5 semillas p̄_R"]
+  L0 --> LW["Predicción directa<br/>por ventana (r,t,H)"] --> LM["Media de 5 semillas p̄_L"]
+  RM --> F["ŷ = ½ p̄_R + ½ p̄_L<br/>misma clave (r,t,H)"]
+  LM --> F
+  F --> E["MASE en 46.874 ventanas de p25<br/>(retrospectivo)"]

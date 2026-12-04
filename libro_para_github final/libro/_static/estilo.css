@@ -1,0 +1,37 @@
+:root { --pst-color-primary: #1f5f99; }
+.bd-main .bd-content .bd-article-container { max-width: 58rem; min-width: 0; }
+.cell_output { overflow-x: auto; }
+.cell_output img { max-width: 100%; height: auto; }
+.bd-article h1 { line-height: 1.15; }
+.tabla-sobusa table { border-collapse: collapse; font-size: 0.82rem; margin: 0.2rem 0 0.4rem 0; }
+.tabla-sobusa th { background: #eef2f7; border-bottom: 1px solid #c7d0db; padding: 4px 8px; text-align: left; white-space: nowrap; }
+.tabla-sobusa td { border-bottom: 1px solid #e5e7eb; padding: 3px 8px; vertical-align: top; }
+.tabla-sobusa tbody tr:hover { background: #f8fafc; }
+.tabla-titulo { margin: 0.6rem 0 0.1rem 0; }
+.tabla-fuente { font-size: 0.75rem; color: #6b7280; margin-top: 0; }
+.etiqueta { display:inline-block; padding:1px 7px; border-radius:9px; font-size:0.75rem; font-weight:600; }
+
+/* Diseño del libro inicial del equipo: portada, verde SOBUSA y títulos en negrita */
+:root { --sobusa-verde: #176B3A; --sobusa-verde-claro: #208C48; }
+html[data-theme="light"] { --pst-color-primary: #176B3A; --pst-color-secondary: #208C48; }
+html[data-theme="dark"] { --pst-color-primary: #5cc48a; --pst-color-secondary: #7bd3a1; }
+.bd-article h1, .bd-article h2, .bd-article h3, .bd-article h4 { font-weight: 700; }
+.bd-article section#presentacion > h1 { display: none; }
+.portada { max-width: 1100px; margin: 0 auto; padding: 24px 12px 8px; text-align: center; }
+.portada-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 32px; margin-bottom: 36px; }
+.portada-logos img { object-fit: contain; max-width: 28%; }
+.portada-logos .logo-uninorte { width: 220px; height: 85px; }
+.portada-logos .logo-sobusa { width: 240px; height: 150px; }
+.portada-logos .logo-extreme { width: 220px; height: 150px; }
+.portada-titulo { color: var(--sobusa-verde); font-size: clamp(26px, 3.5vw, 40px); font-weight: 750; line-height: 1.2; margin: 0 0 18px; }
+html[data-theme="dark"] .portada-titulo { color: #5cc48a; }
+.portada-subtitulo { font-size: clamp(17px, 1.9vw, 23px); line-height: 1.45; margin: 0 auto 16px; max-width: 950px; }
+.portada-evento { color: #666; font-size: 15px; letter-spacing: 0.3px; margin: 0 0 26px; }
+.portada-linea { height: 3px; background: var(--sobusa-verde-claro); width: 100%; margin-bottom: 26px; }
+.portada-ilustracion { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto 10px; border-radius: 12px; }
+@media (max-width: 600px) { .portada-logos { gap: 14px; } .portada-logos img { max-width: 30%; height: 70px !important; } }
+.boton-tablero { margin: 0.6rem 0 1rem; }
+.boton-tablero a { display: inline-block; background: var(--sobusa-verde); color: #fff !important; padding: 10px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.boton-tablero a:hover { background: var(--sobusa-verde-claro); }
+/* Menú lateral: todos los capítulos con el mismo peso (en negrita) */
+nav.bd-docs-nav .toctree-l1 > a, nav.bd-docs-nav .toctree-l1 > a strong { font-weight: 650; }

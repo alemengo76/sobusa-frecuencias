@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph ANT["Antecedentes"]
+    A1["sobusa-fe-2.0<br/>libro del equipo"]
+    A2["sobusa-fe-2.1-d1<br/>prototipo hasta el 6-nov"]
+  end
+  B0["sobusa-fe-3.0 + comun-1.1<br/>versión intermedia"]
+  B1["fe_v3.zip · 3-nov<br/>FE 3.1 + comun-1.3"]
+  C1["fe_v4.zip · 3-nov<br/>FE 3.2 + sensor-1.0<br/>capa sobre FE 3.1 + comun-1.3"]
+  subgraph V4["Carpeta fe_v4_comun15 · 4-nov (lo que llamamos «v4»)"]
+    D1["FE 3.1 + comun-1.5<br/>conjunto_entrenamiento.py igual al de fe_v3<br/>reglas_comunes.py nuevo"]
+    D2["FE 3.2 + sensor-1.1<br/>sensores.py · conjunto_sensores.py"]
+  end
+  E1["Prototipo app/fe31 · 6 y 7-nov<br/>2 archivos copiados byte a byte<br/>modelo oficial gbm_fe31_20261107T065452"]
+  E2["Benchmark v1 y LightGBM L3<br/>leen el FE desde el commit 40aa79b<br/>16 y 17-nov"]
+  E3["GBM-U del benchmark v2<br/>reimplementa solo las variables de historia"]
+  F1["param_v2<br/>factor de carga medido"]
+  F2["y_abordajes, 5 variables de sensor<br/>y conjunto espacial<br/>experimental · plan de evolución"]
+  A1 --> B0 --> B1
+  B1 --> C1
+  B1 -- "comun-1.3 → comun-1.5" --> D1
+  C1 -- "sensor-1.0 → sensor-1.1" --> D2
+  D1 -- "base sin cambios" --> D2
+  A2 -. "reemplazada" .-> E1
+  D1 --> E1 --> E2
+  E2 ~~~ E3
+  D1 -. "subconjunto" .-> E3
+  D2 -- "factor_carga.csv" --> F1
+  D2 -.-> F2
+  classDef oficial fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#111;
+  classDef experimental fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:5 4,color:#111;
+  classDef historica fill:#ffffff,stroke:#9ca3af,color:#374151;
+  class D1,E1,E2 oficial;
+  class D2,F2,C1 experimental;
+  class A1,A2,B0,B1 historica;
+  class F1 oficial;
+  class E3 historica;

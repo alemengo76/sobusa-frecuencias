@@ -1,0 +1,36 @@
+title: "SOBUSA · Demanda, frecuencias y alertas"
+author: "Equipo SOBUSA · Data Challenge 2026 (Extreme Technologies + Universidad del Norte)"
+copyright: "2026"
+logo: ""
+only_build_toc_files: true
+exclude_patterns: ["_build", "herramientas", "datos_publicables", "codigo_prototipo", "**.ipynb_checkpoints", "**/LEEME.md", "LEEME.md"]
+execute:
+  execute_notebooks: "off"
+bibtex_bibfiles:
+  - references.bib
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+    - colon_fence
+    - deflist
+    - substitution
+  myst_dmath_double_inline: true
+sphinx:
+  config:
+    language: es
+    html_show_copyright: false
+    bibtex_reference_style: author_year
+    numfig: true
+    suppress_warnings: ["mystnb.unknown_mime_type", "myst.header"]
+    html_static_path: ["_static"]
+    html_css_files: ["estilo.css"]
+    mathjax_path: "mathjax/tex-svg-full.js"
+    nb_code_prompt_show: "Mostrar el código"
+    nb_code_prompt_hide: "Ocultar el código"
+html:
+  use_repository_button: false
+  use_issues_button: false
+  home_page_in_navbar: true
+launch_buttons:
+  notebook_interface: "classic"

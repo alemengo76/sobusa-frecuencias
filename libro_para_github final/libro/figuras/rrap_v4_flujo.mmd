@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph E["Entradas del día D (receta D−3)"]
+    H["Historia 7 días<br/>b × 2 × 672<br/>log(1+10·S/s_r) y máscara"]
+    R["Rezagos 1,7,14,21,28 d<br/>b × 10 × 96"]
+    O["Oferta<br/>b × 2 × 96"]
+    C["Categorías: ruta, día,<br/>tipo de día, calendario"]
+    P["Perfil 4 sem. y D−7<br/>b × 96"]
+  end
+  H --> ENC["Codificador conv.<br/>φ8,4 → φ8,4 → φ6,2<br/>AvgPool 8 → lineal"]
+  ENC --> CTX["Contexto c_D (64)"]
+  C --> CTX
+  CTX --> G["Compuerta por franja<br/>32 → 3 logits<br/>softmax enmascarado"]
+  P --> G
+  G --> A["Ancla b_j"]
+  A --> Z["Proyección z_j<br/>[c_D, u_j, log(1+b_j/s_r),<br/>rezagos, oferta]"]
+  R --> Z
+  O --> Z
+  CTX --> Z
+  Z --> L["Rama local<br/>conv dilatada 1,2,4<br/>residual"]
+  Z --> M4["Rama 1 h<br/>AvgPool4 → conv → interp."]
+  Z --> M8["Rama 2 h<br/>AvgPool8 → conv → interp."]
+  L --> S(("+"))
+  M4 --> S
+  M8 --> S
+  S --> OUT["z*_j = W_o F_j + b_o"]
+  OUT --> CUR["Curva λ_j = (1+b_j)·exp(clip(z*_j))<br/>96 franjas"]
+  A --> CUR
+  CUR --> W["Ventanas P_t,H = Σ λ_j<br/>H = 30, 60, 120"]
+  W --> LOSS["Pérdida Poisson<br/>enmascarada"]
